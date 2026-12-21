@@ -15,7 +15,7 @@ station operator or a climatologist three tools for such records:
 2. **Estimation.** `daily_means()` turns 3-hourly values into daily means
    with a diurnal correction and an error variance for partially observed
    days. `impute_station_year()` fills the missing days by
-   bootstrap-then-impute multiple imputation, from neighbour-station
+   multiple imputation with bootstrap parameter draws, from neighbour-station
    anomalies where neighbours exist (`mode = "neighbour"`) or from a
    station-only AR(1) model (`mode = "sparse"`). `annual_summary()` returns
    the annual mean with a Rubin interval and the coldest and warmest daily

@@ -17,6 +17,12 @@ identical to 0.2.1.
 * `aws_network()` stops when a latitude is outside -90 to 90 or a longitude
   outside -180 to 360, and names the station (for example when latitude and
   longitude are exchanged).
+* The method is now called "multiple imputation with bootstrap parameter
+  draws" in `?impute_station_year`, the README and the package description
+  (before: "bootstrap-then-impute multiple imputation", a name that the
+  literature uses for bootstrap procedures of variance estimation).
+  `?impute_station_year` cites the EMB algorithm of Honaker, King and
+  Blackwell (2011). Only the documentation changed.
 * README: new section "Using awsgap with other station networks"; the
   installation instructions no longer point to CRAN, where the package is not
   available. `?annual_summary` states that the default factors of the

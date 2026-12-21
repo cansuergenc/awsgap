@@ -11,7 +11,7 @@ Description: Tools for station records with informative gaps, as in polar
     fixed-effects models, converts sub-daily observations into daily means with
     a diurnal correction for partially observed days, and estimates annual
     temperature statistics (mean, coldest day, warmest day) by
-    bootstrap-then-impute multiple imputation. The imputation uses
+    multiple imputation with bootstrap parameter draws. The imputation uses
     neighbour-station anomalies when neighbours exist and a station-only
     autoregressive model otherwise. Self-validation by transplanting real gap
     patterns onto complete years, and delta-adjustment sensitivity analysis for

@@ -2,7 +2,7 @@
 % Please edit documentation in R/impute.R
 \name{impute_station_year}
 \alias{impute_station_year}
-\title{Bootstrap-then-impute multiple imputation for one station-year}
+\title{Multiple imputation with bootstrap parameter draws for one station-year}
 \usage{
 impute_station_year(
   net,
@@ -51,10 +51,18 @@ information, where sparse mode is the better-founded choice.
 Produces \code{M} completed daily series for the target year. Each imputation
 first resamples the training years (all years but the target) with
 replacement and refits the climatology and neighbour regressions, so that
-parameter uncertainty enters the imputations (bootstrap-then-impute). The
-AR(1) coefficient and variance are kept at the values in \code{model}.
+parameter uncertainty enters the imputations (multiple imputation with
+bootstrap parameter draws). The AR(1) coefficient and variance are kept at
+the values in \code{model}.
 }
 \details{
+Each imputation uses parameters refitted on one bootstrap resample of the
+training years, as in the EMB algorithm of Honaker, King and Blackwell
+(2011) \doi{10.18637/jss.v045.i07}, and the imputations are pooled with
+Rubin's rules (for the annual mean; see \code{\link[=annual_summary]{annual_summary()}} for the coldest
+and the warmest day). This differs from bootstrap-then-impute procedures
+for variance estimation.
+
 In \code{"neighbour"} mode a missing day is the climatology plus the
 inverse-variance weighted neighbour anomaly prediction plus a residual
 taken, for the same calendar day, from a randomly chosen resampled
