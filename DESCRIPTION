@@ -1,0 +1,36 @@
+Package: awsgap
+Type: Package
+Title: Gap-Aware Annual Statistics for Automatic Weather Station
+        Records
+Version: 0.2.1
+Authors@R: person("Cansu", "Ergenç Özdaş", email = "cansuergenc@aybu.edu.tr",
+    role = c("aut", "cre", "cph"), comment = c(ORCID = "0000-0002-4722-0911"))
+Description: Tools for station records with informative gaps, as in polar
+    automatic weather station (AWS) networks. The package diagnoses whether
+    missingness depends on season or on weather conditions with within-station
+    fixed-effects models, converts sub-daily observations into daily means with
+    a diurnal correction for partially observed days, and estimates annual
+    temperature statistics (mean, coldest day, warmest day) by
+    bootstrap-then-impute multiple imputation. The imputation uses
+    neighbour-station anomalies when neighbours exist and a station-only
+    autoregressive model otherwise. Self-validation by transplanting real gap
+    patterns onto complete years, and delta-adjustment sensitivity analysis for
+    gaps that are missing not at random, are included. Example observations are
+    derived from the AntAWS dataset described by Wang et al. (2023)
+    <doi:10.5194/essd-15-411-2023>.
+Copyright: Package code (2026) Cansu Ergenç Özdaş. The two example
+        datasets are derived from AntAWS by Wang et al. (2022), CC BY
+        4.0.
+License: MIT + file LICENSE
+URL: https://github.com/cansuergenc/awsgap
+BugReports: https://github.com/cansuergenc/awsgap/issues
+Encoding: UTF-8
+Language: en-GB
+Depends: R (>= 4.1)
+Imports: stats, utils
+Suggests: testthat (>= 3.0.0)
+Config/testthat/edition: 3
+LazyData: true
+Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.1.2
+NeedsCompilation: no
