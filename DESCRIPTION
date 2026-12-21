@@ -2,7 +2,7 @@ Package: awsgap
 Type: Package
 Title: Gap-Aware Annual Statistics for Automatic Weather Station
         Records
-Version: 0.2.1
+Version: 0.2.2
 Authors@R: person("Cansu", "Ergenç Özdaş", email = "cansuergenc@aybu.edu.tr",
     role = c("aut", "cre", "cph"), comment = c(ORCID = "0000-0002-4722-0911"))
 Description: Tools for station records with informative gaps, as in polar

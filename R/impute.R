@@ -265,6 +265,12 @@ extreme_scale_default <- list(neighbour = c(coldest = 1.00, warmest = 1.30),
 #' `level` they are still applied, with a warning; pass `extreme_scale`
 #' explicitly to choose the factors yourself.
 #'
+#' The default factors were derived from the AntAWS network and should not be
+#' carried over to another network without recalibration (see
+#' [calibrate_extreme_scale()] and [network_report()]); the method is meant for
+#' continuous variables such as air temperature and pressure and is not
+#' suitable for zero-inflated variables such as precipitation.
+#'
 #' @param imp An [impute_station_year()] object.
 #' @param days Logical vector of length 365 selecting the days that define the
 #'   year (default: all).

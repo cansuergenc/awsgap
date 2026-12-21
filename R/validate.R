@@ -31,6 +31,11 @@
 #' @param seed Optional random seed, passed to [set.seed()].
 #' @param neighbour_outage Probability `rho` with which each neighbour is
 #'   removed for a whole gap of the target, see Details.
+#' @param model_args Named list of neighbour selection settings passed to
+#'   [fit_station_model()]: any of `rmax_km`, `rmin`, `nmax` and
+#'   `min_overlap`. The validation should be run with the settings that will
+#'   be used for the imputation. The empty list (the default) keeps the
+#'   defaults of [fit_station_model()].
 #' @param ... Further arguments to [annual_summary()], for example
 #'   `extreme_scale` or `reference`.
 #' @return A data frame with one row per gap pattern: share of days removed,
@@ -49,14 +54,15 @@
 #'                !is.finite(net$daily[net$year == 2006, "Linda"]))
 #' self_validate(net, "Arelis", 1998, masks, M = 20, seed = 1)
 self_validate <- function(net, station, year, gap_masks, M = 50, mode = c("neighbour", "sparse"),
-                          level = 0.95, seed = NULL, neighbour_outage = 0, ...) {
+                          level = 0.95, seed = NULL, neighbour_outage = 0, model_args = list(), ...) {
   mode <- match.arg(mode)
   if (length(neighbour_outage) != 1 || !is.finite(neighbour_outage) || neighbour_outage < 0 || neighbour_outage > 1)
     stop("`neighbour_outage` must be a single number between 0 and 1")
   if (is.null(dim(gap_masks))) gap_masks <- matrix(gap_masks, 1)
   if (!is.logical(gap_masks) || ncol(gap_masks) != 365 || anyNA(gap_masks)) stop("`gap_masks` must be a logical matrix with 365 columns (or a logical vector of length 365) without NA")
+  model_args <- check_model_args(model_args)
   if (!is.null(seed)) set.seed(seed)
-  model <- fit_station_model(net, station, year)
+  model <- do.call(fit_station_model, c(list(net, station, year), model_args))
   rows <- year_rows(net, year)
   truth_d <- ifelse(is.na(rows), NA, net$daily[ifelse(is.na(rows), 1L, rows), model$j])
   S <- is.finite(truth_d)
@@ -85,6 +91,20 @@ self_validate <- function(net, station, year, gap_masks, M = 50, mode = c("neigh
       q_hi_warmest = stats::quantile(mx, q[2], names = FALSE), bound_warmest = if (length(fv)) max(fv) else NA_real_)
   }
   do.call(rbind, out)
+}
+
+#' Check the neighbour selection settings given to self_validate()
+#' @noRd
+check_model_args <- function(model_args) {
+  allowed <- c("rmax_km", "rmin", "nmax", "min_overlap")
+  if (!is.list(model_args) || is.data.frame(model_args)) stop("`model_args` must be a named list")
+  if (!length(model_args)) return(list())
+  nm <- names(model_args)
+  if (is.null(nm) || anyNA(nm) || any(nm == "")) stop("every element of `model_args` needs a name; allowed names: ", paste(allowed, collapse = ", "))
+  bad <- setdiff(nm, allowed)
+  if (length(bad)) stop("unknown name(s) in `model_args`: ", paste(bad, collapse = ", "), "; allowed names: ", paste(allowed, collapse = ", "))
+  if (anyDuplicated(nm)) stop("duplicated name(s) in `model_args`: ", paste(unique(nm[duplicated(nm)]), collapse = ", "))
+  model_args
 }
 
 #' Delta-adjustment sensitivity for informative gaps

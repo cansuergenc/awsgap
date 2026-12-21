@@ -14,7 +14,9 @@ column per station; column names are station names.}
 29 February are dropped. Date-times (\code{POSIXct}) are converted to the
 calendar day of their own time zone.}
 
-\item{coords}{Data frame with columns \code{station}, \code{lat}, \code{lon} (degrees).}
+\item{coords}{Data frame with columns \code{station}, \code{lat}, \code{lon} (degrees).
+Latitudes must lie in -90 to 90 and longitudes in -180 to 360; a value
+outside these ranges is an error that names the station.}
 
 \item{H}{Number of harmonics in the climatology.}
 

@@ -14,6 +14,7 @@ self_validate(
   level = 0.95,
   seed = NULL,
   neighbour_outage = 0,
+  model_args = list(),
   ...
 )
 }
@@ -35,6 +36,12 @@ be removed; a vector of length 365 is one pattern.}
 
 \item{neighbour_outage}{Probability \code{rho} with which each neighbour is
 removed for a whole gap of the target, see Details.}
+
+\item{model_args}{Named list of neighbour selection settings passed to
+\code{\link[=fit_station_model]{fit_station_model()}}: any of \code{rmax_km}, \code{rmin}, \code{nmax} and
+\code{min_overlap}. The validation should be run with the settings that will
+be used for the imputation. The empty list (the default) keeps the
+defaults of \code{\link[=fit_station_model]{fit_station_model()}}.}
 
 \item{...}{Further arguments to \code{\link[=annual_summary]{annual_summary()}}, for example
 \code{extreme_scale} or \code{reference}.}

@@ -1,3 +1,29 @@
+# awsgap 0.2.2
+
+Checks for the use of the package with station networks other than AntAWS. No
+algorithm and no default value has changed: for the same seed the results are
+identical to 0.2.1.
+
+* `network_report()`: new function with one row per station (days and years
+  with values, climatology, seasonal coverage, whether the station can be a
+  target, number of candidate neighbours, share of the most frequent value,
+  skewness, excess kurtosis and lag-1 autocorrelation of the anomalies) and
+  flags for stations that do not suit the method. It only reports.
+* `self_validate()` gains `model_args`, a named list of the neighbour
+  selection settings `rmax_km`, `rmin`, `nmax` and `min_overlap` passed to
+  `fit_station_model()`, so that a validation can use the settings of the
+  imputation. Other names are an error. The empty default gives the results of
+  0.2.1.
+* `aws_network()` stops when a latitude is outside -90 to 90 or a longitude
+  outside -180 to 360, and names the station (for example when latitude and
+  longitude are exchanged).
+* README: new section "Using awsgap with other station networks"; the
+  installation instructions no longer point to CRAN, where the package is not
+  available. `?annual_summary` states that the default factors of the
+  extreme-value intervals come from the AntAWS network and that the method is
+  not suitable for zero-inflated variables such as precipitation.
+* `.Rbuildignore` added.
+
 # awsgap 0.2.1
 
 * Fixed the denominator of `neighbour_share` when one or more imputed

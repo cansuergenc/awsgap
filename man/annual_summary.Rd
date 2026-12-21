@@ -57,6 +57,12 @@ than the warmest fully observed day.
 The default calibration factors were derived for 95\% intervals. For another
 \code{level} they are still applied, with a warning; pass \code{extreme_scale}
 explicitly to choose the factors yourself.
+
+The default factors were derived from the AntAWS network and should not be
+carried over to another network without recalibration (see
+\code{\link[=calibrate_extreme_scale]{calibrate_extreme_scale()}} and \code{\link[=network_report]{network_report()}}); the method is meant for
+continuous variables such as air temperature and pressure and is not
+suitable for zero-inflated variables such as precipitation.
 }
 \examples{
 net <- aws_network(ross_aws$daily, ross_aws$dates, ross_aws$coords)

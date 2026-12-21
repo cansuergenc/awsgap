@@ -29,7 +29,10 @@ station operator or a climatologist three tools for such records:
 ## Installation
 
 ```r
-install.packages("awsgap")
+# from the source package file
+install.packages("awsgap_0.2.2.tar.gz", repos = NULL, type = "source")
+# once the repository is public
+# remotes::install_github("cansuergenc/awsgap")
 ```
 
 The package needs R 4.1 or later and only the base packages `stats` and
@@ -193,6 +196,47 @@ years.
 
 The factors belong to 95% intervals and to the default settings:
 `annual_summary()` warns when they are applied to another level.
+
+## Using awsgap with other station networks
+
+The defaults and the validation figures in this README come from the Antarctic
+AntAWS network. For another network, check the network and recalibrate before
+relying on the intervals:
+
+```r
+# 1. build the network: a dates x stations matrix, the dates, and station coordinates
+net <- aws_network(daily, dates, coords)
+
+# 2. inspect it: which stations can be targets, how many candidate neighbours
+#    each has, and rough indicators of the model assumptions (column `flag`)
+network_report(net)
+
+# 3. validate on complete years of your own network with real gap patterns of
+#    the same network, using the neighbour settings you will impute with
+settings <- list(rmax_km = 300, rmin = 0.6)
+v <- self_validate(net, "My station", 2015, gap_masks, M = 100, seed = 1,
+                   model_args = settings)
+
+# 4. recalibrate the factors of the extreme-value intervals on that validation
+cal <- calibrate_extreme_scale(v)
+scale <- setNames(cal$factor, cal$statistic)
+
+# 5. impute and summarise with the same settings and your own factors
+model <- do.call(fit_station_model, c(list(net, "My station", 2020), settings))
+imp <- impute_station_year(net, model, days_2020, M = 100, seed = 1)
+annual_summary(imp, extreme_scale = scale)
+```
+
+Step 3 should cover several complete station-years and many gap patterns
+(`rbind()` the results before step 4); a handful of patterns says little about
+coverage. Two limits apply:
+
+* The factors in `extreme_scale_default` were derived from the AntAWS network.
+  Do not carry them over to another network without the recalibration above.
+* The method is meant for continuous variables such as air temperature and
+  pressure. It is not suitable for zero-inflated variables such as
+  precipitation; `network_report()` flags such stations with
+  `"many repeated values"`.
 
 ## Options and limits
 

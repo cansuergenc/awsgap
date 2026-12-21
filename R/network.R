@@ -15,6 +15,8 @@
 #'   29 February are dropped. Date-times (`POSIXct`) are converted to the
 #'   calendar day of their own time zone.
 #' @param coords Data frame with columns `station`, `lat`, `lon` (degrees).
+#'   Latitudes must lie in -90 to 90 and longitudes in -180 to 360; a value
+#'   outside these ranges is an error that names the station.
 #' @param H Number of harmonics in the climatology.
 #' @param max_gap Longest run of days of the year without any value for which
 #'   a station can still be a target; see [climatology_fit()]. The rule
@@ -45,6 +47,14 @@ aws_network <- function(daily, dates, coords, H = 3, max_gap = 60) {
   m <- match(st, coords$station)
   if (anyNA(m)) stop("stations without coordinates: ", paste(st[is.na(m)], collapse = ", "))
   if (anyNA(coords$lat[m]) || anyNA(coords$lon[m])) stop("missing coordinates for: ", paste(st[is.na(coords$lat[m]) | is.na(coords$lon[m])], collapse = ", "))
+  if (!is.numeric(coords$lat) || !is.numeric(coords$lon)) stop("the columns lat and lon of `coords` must be numeric (degrees)")
+  bad_lat <- coords$lat[m] < -90 | coords$lat[m] > 90
+  bad_lon <- coords$lon[m] < -180 | coords$lon[m] > 360
+  if (any(bad_lat | bad_lon)) {
+    bad <- which(bad_lat | bad_lon)
+    stop("coordinates out of range (lat must be in [-90, 90], lon in [-180, 360]; are latitude and longitude swapped?): ",
+         paste0(st[bad], " (lat ", format(coords$lat[m][bad]), ", lon ", format(coords$lon[m][bad]), ")", collapse = ", "))
+  }
   anom <- matrix(NA_real_, nrow(daily), ncol(daily), dimnames = dimnames(daily))
   has_clim <- logical(ncol(daily)); season_gap <- integer(ncol(daily))
   for (j in seq_along(st)) {
