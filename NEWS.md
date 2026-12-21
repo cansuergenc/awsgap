@@ -22,7 +22,12 @@ identical to 0.2.1.
   available. `?annual_summary` states that the default factors of the
   extreme-value intervals come from the AntAWS network and that the method is
   not suitable for zero-inflated variables such as precipitation.
-* `.Rbuildignore` added.
+* `.Rbuildignore` added. The repository now holds the development scripts
+  under `data-raw/`; they are not part of the built package.
+  `readme_checks.R` and `climatology_gap_check.R` need only the installed
+  package. `make_data.R`, `compare_with_python.R` and the three
+  `reproduce_*.R` scripts need files exported from the AntAWS data set and
+  from the analysis code of the paper, which are not in the repository.
 
 # awsgap 0.2.1
 
